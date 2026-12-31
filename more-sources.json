@@ -1,0 +1,12 @@
+{
+  "moreSources": [
+    {
+      "name": "awesome-mpv",
+      "address": "https://github.com/stax76/awesome-mpv"
+    },
+    {
+      "name": "mpv wiki",
+      "address": "https://github.com/mpv-player/mpv/wiki/User-Scripts"
+    }
+  ]
+}

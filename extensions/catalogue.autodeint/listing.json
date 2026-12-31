@@ -1,0 +1,10 @@
+{
+  "licence": "LGPL-2.1-or-later",
+  "downloads": [
+    {
+      "file": "autodeint.lua",
+      "address": "https://raw.githubusercontent.com/mpv-player/mpv/v0.42.0/TOOLS/lua/autodeint.lua",
+      "checksum": "429d67e3a465a986c741997522df96d04ea1b69ee025e1e0ac9571a1c726b161"
+    }
+  ]
+}

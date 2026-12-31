@@ -1,0 +1,10 @@
+{
+  "licence": "MIT",
+  "downloads": [
+    {
+      "file": "Anime4K_Thin_HQ.glsl",
+      "address": "https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Experimental-Effects/Anime4K_Thin_HQ.glsl",
+      "checksum": "026e245fb49b1d7ab549043d75fcfe9c1b6a5e3170323861fa9abfdbad5abe61"
+    }
+  ]
+}

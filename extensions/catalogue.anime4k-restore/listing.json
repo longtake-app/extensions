@@ -1,0 +1,10 @@
+{
+  "licence": "MIT",
+  "downloads": [
+    {
+      "file": "Anime4K_Restore_CNN_M.glsl",
+      "address": "https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Restore/Anime4K_Restore_CNN_M.glsl",
+      "checksum": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41"
+    }
+  ]
+}

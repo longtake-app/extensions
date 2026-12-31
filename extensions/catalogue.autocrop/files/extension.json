@@ -1,0 +1,18 @@
+{
+  "identifier": "catalogue.autocrop",
+  "version": "0.42.0",
+  "kind": "script",
+  "name": {
+    "en": "Auto Crop"
+  },
+  "description": {
+    "en": "Detects and removes black bars. Shift+C toggles cropping.",
+    "th": "ตรวจหาและตัดแถบสีดำออก กด Shift+C เพื่อเปิดหรือปิด"
+  },
+  "author": "mpv",
+  "icon": "scan-eye",
+  "website": "https://github.com/mpv-player/mpv",
+  "files": [
+    "autocrop.lua"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "identifier": "catalogue.artcnn",
+  "version": "1.6.2",
+  "kind": "effect",
+  "name": {
+    "en": "ArtCNN"
+  },
+  "description": {
+    "en": "Neural upscaling for anime. Best for 1080p sources on larger displays. Requires a capable graphics card.",
+    "th": "เพิ่มความละเอียดภาพอนิเมะด้วยโครงข่ายประสาทเทียม เหมาะกับไฟล์ 1080p บนจอขนาดใหญ่ ต้องใช้การ์ดจอประสิทธิภาพสูง"
+  },
+  "author": "Artoriuz",
+  "icon": "sparkles",
+  "website": "https://github.com/Artoriuz/ArtCNN",
+  "files": [
+    "ArtCNN_C4F16.glsl"
+  ]
+}

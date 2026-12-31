@@ -1,0 +1,10 @@
+{
+  "licence": "MIT",
+  "downloads": [
+    {
+      "file": "ArtCNN_C4F16.glsl",
+      "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16.glsl",
+      "checksum": "03d0b3d31cb82c898a94a46663021a3e8f02c5a21d69c5cfdf0208de4bfd453e"
+    }
+  ]
+}

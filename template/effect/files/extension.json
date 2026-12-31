@@ -1,0 +1,16 @@
+{
+  "identifier": "yourname.extension-name",
+  "version": "1.0.0",
+  "kind": "effect",
+  "name": {
+    "en": "Extension name"
+  },
+  "description": {
+    "en": "What it does, in one sentence."
+  },
+  "author": "Your name",
+  "icon": "sparkles",
+  "files": [
+    "effect.glsl"
+  ]
+}

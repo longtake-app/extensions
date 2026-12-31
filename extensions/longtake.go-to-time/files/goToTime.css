@@ -1,0 +1,51 @@
+.now {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 18px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.now strong {
+  color: var(--ink);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr auto;
+}
+
+input {
+  min-width: 0;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.main {
+  color: #fff;
+}
+
+.hint {
+  margin: 8px 2px 0;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.choices button {
+  padding: 0;
+}

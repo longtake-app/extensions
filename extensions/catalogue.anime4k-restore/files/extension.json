@@ -1,0 +1,18 @@
+{
+  "identifier": "catalogue.anime4k-restore",
+  "version": "4.0.1",
+  "kind": "effect",
+  "name": {
+    "en": "Anime4K Restore"
+  },
+  "description": {
+    "en": "Restores blurred line art without changing the resolution.",
+    "th": "ฟื้นฟูลายเส้นที่เบลอโดยไม่เปลี่ยนความละเอียด"
+  },
+  "author": "bloc97",
+  "icon": "wand",
+  "website": "https://github.com/bloc97/Anime4K",
+  "files": [
+    "Anime4K_Restore_CNN_M.glsl"
+  ]
+}

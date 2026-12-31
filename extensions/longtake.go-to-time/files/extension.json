@@ -1,0 +1,22 @@
+{
+  "identifier": "longtake.go-to-time",
+  "version": "1.0.0",
+  "kind": "panel",
+  "name": {
+    "en": "Go to time",
+    "th": "ไปยังเวลา"
+  },
+  "description": {
+    "en": "Type a time and playback continues from there. Buttons jump by minutes or to a part of the video.",
+    "th": "พิมพ์เวลาเพื่อเล่นต่อจากจุดนั้น พร้อมปุ่มข้ามทีละนาทีหรือไปยังช่วงต่างๆ ของวิดีโอ"
+  },
+  "author": "Longtake",
+  "icon": "clock",
+  "permissions": [
+    "readPlayback",
+    "controlPlayback"
+  ],
+  "files": [
+    "index.html"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "storeAddress": "https://longtake.phu-space.com/store/",
+  "format": 1,
+  "kinds": ["panel", "effect", "script"],
+  "permissions": {
+    "readPlayback": "longtake\\.onPlayback|longtake\\.offerSubtitles",
+    "controlPlayback": "longtake\\.(play|pause|seek|setVolume|showMessage)\\b",
+    "storage": "longtake\\.(readStorage|writeStorage)\\b",
+    "network": "\\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon)\\b",
+    "overlay": "",
+    "commands": "longtake\\.onCommand\\b",
+    "queue": "longtake\\.queue\\b",
+    "subtitles": "longtake\\.offerSubtitles\\b",
+    "engine": "longtake\\.engine\\b"
+  },
+  "gravePermissions": ["network", "engine"],
+  "icons": [
+    "alarm-clock", "audio-lines", "bell", "blocks", "bookmark", "brush", "calendar-days",
+    "captions", "clock", "cloud", "download", "file-code", "film", "flame", "gauge", "globe",
+    "heart", "images", "keyboard", "languages", "layout-panel-top", "library", "list-plus",
+    "message-circle", "mic", "moon", "music", "notebook-pen", "palette", "scan-eye", "scissors",
+    "search", "sparkles", "star", "sun", "timer", "trophy", "users", "wand", "waves"
+  ],
+  "licences": [
+    "0BSD", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "GPL-2.0-only", "GPL-2.0-or-later",
+    "GPL-3.0-only", "GPL-3.0-or-later", "ISC", "LGPL-2.1-only", "LGPL-2.1-or-later",
+    "LGPL-3.0-only", "LGPL-3.0-or-later", "MIT", "MPL-2.0", "Unlicense"
+  ],
+  "endings": {
+    "panel": ["html", "js", "css", "json", "svg", "png", "jpg", "webp", "woff2", "mp3", "ogg", "txt", "md"],
+    "effect": ["glsl", "hook", "json", "txt", "md"],
+    "script": ["lua", "js", "json", "conf", "txt", "md"]
+  },
+  "codeEndings": ["html", "js", "css", "lua", "glsl", "hook", "svg", "conf"],
+  "filesWithoutEnding": ["LICENSE", "LICENCE", "NOTICE"],
+  "reservedPrefixes": ["longtake.", "catalogue."],
+  "downloadHosts": ["raw.githubusercontent.com"],
+  "longest": { "identifier": 80, "name": 40, "description": 160, "author": 60, "codeLine": 1000 },
+  "largestBytes": { "extension": 5242880, "picture": 614400, "icon": 102400 },
+  "mostFiles": 200,
+  "mostPictures": 3,
+  "iconSize": [256, 256],
+  "pictureSize": [1280, 720]
+}

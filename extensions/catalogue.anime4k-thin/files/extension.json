@@ -1,0 +1,18 @@
+{
+  "identifier": "catalogue.anime4k-thin",
+  "version": "4.0.1",
+  "kind": "effect",
+  "name": {
+    "en": "Anime4K Thin Lines"
+  },
+  "description": {
+    "en": "Renders outlines thinner.",
+    "th": "ทำให้เส้นขอบบางลง"
+  },
+  "author": "bloc97",
+  "icon": "scissors",
+  "website": "https://github.com/bloc97/Anime4K",
+  "files": [
+    "Anime4K_Thin_HQ.glsl"
+  ]
+}

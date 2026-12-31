@@ -1,0 +1,97 @@
+[
+  {
+    "name": "native-code",
+    "kinds": ["script"],
+    "level": "refused",
+    "pattern": "package\\.(loadlib|cpath)|require\\s*\\(?\\s*[\"']ffi[\"']",
+    "text": "loads native code, which nobody can read here"
+  },
+  {
+    "name": "starts-with-windows",
+    "kinds": ["script", "panel"],
+    "level": "refused",
+    "pattern": "\\\\CurrentVersion\\\\+Run|Start Menu\\\\+Programs\\\\+Startup|schtasks|\\breg(\\.exe)?\\s+add|New-ScheduledTask|HKEY_|\\bHK(CU|LM):?\\\\",
+    "text": "changes the registry or what starts with Windows"
+  },
+  {
+    "name": "hidden-command",
+    "kinds": ["script", "panel"],
+    "level": "refused",
+    "pattern": "-(e|enc|encodedcommand)\\s+[A-Za-z0-9+/=]{16,}|-w(indowstyle)?\\s+hidden|FromBase64String|Invoke-Expression|\\biex\\b",
+    "text": "hides what it runs"
+  },
+  {
+    "name": "protection",
+    "kinds": ["script", "panel"],
+    "level": "refused",
+    "pattern": "MpPreference|DisableRealtimeMonitoring|netsh\\s+advfirewall|vssadmin|bcdedit",
+    "text": "touches the protection of the PC"
+  },
+  {
+    "name": "personal-data",
+    "kinds": ["script", "panel"],
+    "level": "refused",
+    "pattern": "\\\\User Data\\\\|Login Data|cookies\\.sqlite|wallet\\.dat",
+    "text": "names a place where passwords or cookies lie"
+  },
+  {
+    "name": "code-from-elsewhere",
+    "kinds": ["panel"],
+    "level": "refused",
+    "pattern": "<script[^>]+src\\s*=\\s*[\"']?(https?:)?//|import\\s*\\(?\\s*[\"'](https?:)?//|importScripts",
+    "text": "loads code from the network"
+  },
+  {
+    "name": "code-from-text",
+    "kinds": ["panel", "script"],
+    "level": "refused",
+    "pattern": "\\beval\\s*\\(|new\\s+Function\\s*\\(|\\bloadstring\\s*\\(|\\bload\\s*\\(\\s*[^)]*(read|http|curl|stdout)|set(Timeout|Interval)\\s*\\(\\s*[\"'`]",
+    "text": "makes code out of text while it runs"
+  },
+  {
+    "name": "unreadable",
+    "kinds": ["panel", "script", "effect"],
+    "level": "refused",
+    "pattern": "(\\\\+x[0-9a-fA-F]{2}){12,}|(\\\\[0-9]{2,3}){12,}|(\\\\u[0-9a-fA-F]{4}){24,}|[\"'][A-Za-z0-9+/]{400,}={0,2}[\"']|String\\.fromCharCode\\s*\\((\\s*\\d+\\s*,){8,}",
+    "text": "holds text that a person cannot read"
+  },
+  {
+    "name": "runs-programs",
+    "kinds": ["script"],
+    "level": "reading",
+    "reach": "programs",
+    "pattern": "os\\.execute|io\\.popen|utils\\.subprocess|[\"']subprocess[\"']|[\"']run[\"']\\s*,|command(_native|_native_async|v)?\\s*\\(?\\s*[\"']run\\b",
+    "text": "runs other programs"
+  },
+  {
+    "name": "network",
+    "kinds": ["script"],
+    "level": "reading",
+    "reach": "network",
+    "pattern": "\\bcurl\\b|\\bwget\\b|Invoke-WebRequest|Net\\.WebClient|require\\s*\\(?\\s*[\"']socket|https?://(?!github\\.com/|mpv\\.io)",
+    "text": "reaches the network"
+  },
+  {
+    "name": "writes-files",
+    "kinds": ["script"],
+    "level": "reading",
+    "reach": "files",
+    "pattern": "io\\.open\\s*\\([^)]*,\\s*[\"'](w|a|r\\+|wb|ab)|os\\.(remove|rename|tmpname)|write_file|[\"'](rmdir|mkdir|del|erase)[\"']",
+    "text": "writes, moves or deletes files"
+  },
+  {
+    "name": "reads-surroundings",
+    "kinds": ["script"],
+    "level": "reading",
+    "reach": "surroundings",
+    "pattern": "getenv|get_env_list|clipboard",
+    "text": "reads the clipboard or facts about the PC"
+  },
+  {
+    "name": "writes-page",
+    "kinds": ["panel"],
+    "level": "reading",
+    "pattern": "\\.innerHTML\\s*=|insertAdjacentHTML|document\\.write",
+    "text": "writes markup into its page; look where the text comes from"
+  }
+]

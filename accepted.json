@@ -1,0 +1,12 @@
+{
+  "reserved": [
+    "longtake.go-to-time",
+    "catalogue.artcnn",
+    "catalogue.artcnn-clean",
+    "catalogue.anime4k-restore",
+    "catalogue.anime4k-thin",
+    "catalogue.autocrop",
+    "catalogue.autodeint"
+  ],
+  "findings": {}
+}

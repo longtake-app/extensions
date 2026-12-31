@@ -1,0 +1,19 @@
+{
+  "identifier": "yourname.extension-name",
+  "version": "1.0.0",
+  "kind": "panel",
+  "name": {
+    "en": "Extension name"
+  },
+  "description": {
+    "en": "What it does, in one sentence."
+  },
+  "author": "Your name",
+  "icon": "clock",
+  "permissions": [
+    "readPlayback"
+  ],
+  "files": [
+    "index.html"
+  ]
+}

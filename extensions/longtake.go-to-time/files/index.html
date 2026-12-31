@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/host/longtake.css" />
+    <link rel="stylesheet" href="goToTime.css" />
+    <script src="/host/longtake.js"></script>
+    <script src="words.js" defer></script>
+    <script src="goToTime.js" defer></script>
+  </head>
+  <body>
+    <p class="now"><strong id="position"></strong><span id="duration"></span></p>
+    <form id="form">
+      <input id="time" type="text" inputmode="numeric" autocomplete="off" />
+      <button id="go" class="main" type="submit" disabled></button>
+    </form>
+    <p id="hint" class="hint" aria-live="polite"></p>
+    <h2 id="jumpTitle"></h2>
+    <div id="jumps" class="choices"></div>
+    <h2 id="partTitle"></h2>
+    <div id="parts" class="choices"></div>
+  </body>
+</html>

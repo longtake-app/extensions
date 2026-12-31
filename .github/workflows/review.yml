@@ -1,0 +1,51 @@
+# The bot that reads every pull request and writes down what it found.
+#
+# It runs the tools of `main`, never those of the pull request, and takes what was handed in as plain
+# files: nothing of it is installed, built or run. That is what makes the right to comment safe.
+name: Review
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      COMMIT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Take the files that were handed in
+        run: |
+          git fetch --no-tags --depth=1 origin "pull/$NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$COMMIT"
+          mkdir "$RUNNER_TEMP/submitted"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/submitted"
+          gh api --paginate "repos/$GH_REPO/pulls/$NUMBER/files" --jq '.[].filename' > "$RUNNER_TEMP/changed"
+      - name: Read them
+        id: read
+        continue-on-error: true
+        run: |
+          node tools/check.mjs --from "$RUNNER_TEMP/submitted" --earlier . \
+            --changed "$RUNNER_TEMP/changed" --report "$RUNNER_TEMP/report.md"
+      - name: Say what was found
+        run: |
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/report.md" --edit-last --create-if-none
+      - name: Hold it back when it cannot be taken
+        if: steps.read.outcome != 'success'
+        run: exit 1

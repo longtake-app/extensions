@@ -1,0 +1,10 @@
+{
+  "licence": "LGPL-2.1-or-later",
+  "downloads": [
+    {
+      "file": "autocrop.lua",
+      "address": "https://raw.githubusercontent.com/mpv-player/mpv/v0.42.0/TOOLS/lua/autocrop.lua",
+      "checksum": "2e7afdc366b4c54451b4faab1e350a3f6119a4cd4a1c6d984d98e2347a6fbb20"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "identifier": "catalogue.artcnn-clean",
+  "version": "1.6.2",
+  "kind": "effect",
+  "name": {
+    "en": "ArtCNN Denoise"
+  },
+  "description": {
+    "en": "Neural upscaling with noise reduction and sharpening. Best for streams and older releases.",
+    "th": "เพิ่มความละเอียดพร้อมลดสัญญาณรบกวนและเพิ่มความคมชัด เหมาะกับไฟล์สตรีมและไฟล์เก่า"
+  },
+  "author": "Artoriuz",
+  "icon": "brush",
+  "website": "https://github.com/Artoriuz/ArtCNN",
+  "files": [
+    "ArtCNN_C4F16_DS.glsl"
+  ]
+}

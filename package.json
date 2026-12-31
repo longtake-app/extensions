@@ -1,0 +1,13 @@
+{
+  "name": "longtake-extensions",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "new": "node tools/new.mjs",
+    "check": "node tools/check.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
