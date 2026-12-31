@@ -30,9 +30,9 @@ function facts({ submission: { manifest }, earlier, reaches }) {
 }
 
 function lines(findings) {
-  const shown = findings.slice(0, SHOWN).map(({ text, path, line, code }) => {
+  const shown = findings.slice(0, SHOWN).map(({ text, path, line, code, detail = code }) => {
     const place = path ? ` (${quote(line ? `${path}:${line}` : path)})` : ''
-    return `- ${text}${place}${code ? `: ${quote(code)}` : ''}`
+    return `- ${text}${place}${detail ? `: ${quote(detail)}` : ''}`
   })
   const more = findings.length - SHOWN
   return more > 0 ? [...shown, `- and ${more} more`] : shown

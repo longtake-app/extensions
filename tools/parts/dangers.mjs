@@ -77,15 +77,15 @@ function* permissionFindings({ manifest, files }) {
     if (!rules.permissions[permission]) continue
     const [isAsked, isUsed] = [permissions.includes(permission), uses(permission)]
     if (isAsked && !isUsed) {
-      yield finding('too-much', 'refused', `asks for "${permission}" and never uses it`)
+      yield finding('too-much', 'refused', 'asks for a right it never uses', { detail: permission })
     }
     if (!isAsked && isUsed && !isCovered(permission)) {
-      yield finding('not-asked', 'refused', `uses "${permission}" and does not ask for it`)
+      yield finding('not-asked', 'refused', 'uses a right it does not ask for', { detail: permission })
     }
   }
   for (const permission of permissions.filter((each) => rules.gravePermissions.includes(each))) {
-    const where = permission === 'network' ? `: ${addresses.join(', ')}` : ''
-    yield finding('grave-permission', 'reading', `asks for "${permission}"${where}`)
+    const detail = [permission, ...(permission === 'network' ? addresses : [])].join(' ')
+    yield finding('grave-permission', 'reading', 'asks for a right that reaches far', { detail })
   }
 }
 
@@ -99,10 +99,11 @@ function* growthFindings({ manifest }, earlier, reaches) {
     ...grown('permissions'),
     ...grown('addresses'),
     ...reaches.filter((reach) => !reachedBefore.includes(reach)),
-    ...(manifest.kind === earlier.manifest.kind ? [] : [`the kind "${manifest.kind}"`]),
+    ...(manifest.kind === earlier.manifest.kind ? [] : [manifest.kind]),
   ]
   if (news.length > 0) {
-    yield finding('grown', 'reading', `can do more than the version before: ${news.join(', ')}`)
+    const detail = news.join(', ')
+    yield finding('grown', 'reading', 'can do more than the version before', { detail })
   }
 }
 

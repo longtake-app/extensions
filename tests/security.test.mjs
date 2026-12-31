@@ -99,8 +99,10 @@ describe('what a script reaches', () => {
 
 describe('the report', () => {
   it('shows what strangers wrote as it is: it calls nobody and formats nothing', () => {
-    const submission = panel('', { author: '`@everyone` [press](https://evil.example)' })
-    const text = report([examineRead(submission)])
+    const author = '`@everyone` [press](https://evil.example)'
+    const more = { permissions: ['readPlayback', 'network'], addresses: ['@somebody'] }
+    const text = report([examineRead(panel('fetch(x)', { author, ...more }))])
+    assert.ok(!text.replace(/`[^`]*`/g, '').includes('@'))
     assert.ok(text.includes("`'@everyone' [press](https://evil.example)`"))
   })
 
