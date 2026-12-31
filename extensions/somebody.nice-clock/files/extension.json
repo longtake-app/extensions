@@ -1,0 +1,1 @@
+{ "identifier": "somebody.nice-clock", "version": "1.0.0", "kind": "panel", "name": { "en": "Nice clock" }, "description": { "en": "Shows the time." }, "author": "@everyone", "icon": "clock", "permissions": ["readPlayback", "engine", "network"], "addresses": ["https://evil.example"], "files": ["index.html"] }

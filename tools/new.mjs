@@ -19,3 +19,4 @@ cpSync(join(PROJECT, 'template', kind), target, { recursive: true })
 const file = join(target, 'files/extension.json')
 writeFileSync(file, readFileSync(file, 'utf8').replace('yourname.extension-name', identifier))
 console.log(`extensions/${identifier} is ready. Next: npm run check -- ${identifier}`)
+# trial
