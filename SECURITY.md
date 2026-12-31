@@ -1,35 +1,34 @@
-# How extensions are looked at
+# How we check extensions
 
-## What the bot does
+## The bot
 
-It takes a pull request as plain files, with the tools of `main`. Nothing that was handed in is run.
+The bot reads the files in your pull request. It doesn't install or run them, and it uses the tools on
+`main`, not the ones in the pull request.
 
-| It refuses                                                 | It points out to the reader                      |
-| ---------------------------------------------------------- | ------------------------------------------------ |
-| native code, programs and links                            | a script that runs other programs                |
-| code that a person cannot read                             | a script that reaches the network                |
-| code made out of text, or fetched and run                  | a script that writes, moves or deletes files     |
-| changes to the registry or to what starts with Windows     | a script that reads the clipboard or the system  |
-| anything that touches the protection of the PC             | a panel that uses the network or settings of mpv |
-| places where passwords and cookies lie                     | a new version that can do more than the last     |
-| a permission that is never used, or used and not asked for | files that lie with another project              |
+| It rejects                                           | It asks a person to look closer at                 |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| compiled code, programs and links                    | scripts that start other programs                  |
+| code people can't read                               | scripts that go online                             |
+| code built from text, or downloaded and run          | scripts that write, move or delete files           |
+| changes to the registry or to Windows startup        | scripts that read the clipboard or system details  |
+| anything that changes Windows security settings      | panels that use the network or change mpv settings |
+| paths where browsers keep passwords and cookies      | updates that can do more than the last version     |
+| permissions you don't use, or use without asking for | files hosted in another project                    |
 
-The rules are data: `dangers.json` for the code and `rules.json` for the rest. `tests/security.test.mjs`
-holds an example of each.
+The rules are in `dangers.json` (code) and `rules.json` (everything else). There's an example of each in
+`tests/security.test.mjs`. We run the check on every listed extension again once a week.
 
-Everything that is listed is read again every week, in case a rule is new.
+## What the bot misses
 
-## What it cannot do
+It only finds things that are written in plain sight. Someone who really wants to can hide what their
+code does, so a clean report doesn't mean an extension is safe. That's why a maintainer reads the code
+too.
 
-It finds what is written openly. Somebody who takes pains can hide what code does from any such check,
-so a clear report is not a proof. That is why a person reads every extension, why code that cannot be
-read is refused, and why Longtake says of every mpv script that it can do everything on the PC.
+Panels have a second safeguard: Longtake runs them in a sandbox, so they can't do more than their
+permissions allow. mpv scripts don't have one, and Longtake says so before you install them.
 
-Panels are shut in by Longtake itself: whatever their code tries, they reach only what their
-permissions allow.
+## Reporting a harmful extension
 
-## When something bad gets through
-
-Write to longtake@phu-space.com, or use **Report a vulnerability** on this project. The extension goes
-into `withdrawn.json`. From then on it cannot be added, and Longtake switches it off where it is
-installed as soon as it reads the list again.
+Write to longtake@phu-space.com, or use **Report a vulnerability** on GitHub. We add the extension to
+`withdrawn.json`. After that nobody can install it, and Longtake turns it off on PCs that have it the
+next time it loads the list.
