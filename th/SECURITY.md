@@ -27,6 +27,6 @@ Longtake จึงเตือนก่อนติดตั้ง
 
 ## ถ้าเจอส่วนเสริมที่อันตราย
 
-ส่งอีเมลมาที่ longtake@phu-space.com หรือกด **Report a vulnerability** บน GitHub
+ส่งอีเมลมาที่ contact@longtakeplayer.com หรือกด **Report a vulnerability** บน GitHub
 เราจะใส่ชื่อส่วนเสริมตัวนั้นใน `withdrawn.json` หลังจากนั้นจะติดตั้งไม่ได้อีก
 ส่วนเครื่องที่ติดตั้งไปแล้ว Longtake จะปิดให้ตอนโหลดรายการครั้งถัดไป

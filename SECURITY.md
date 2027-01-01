@@ -29,6 +29,6 @@ permissions allow. mpv scripts don't have one, and Longtake says so before you i
 
 ## Reporting a harmful extension
 
-Write to longtake@phu-space.com, or use **Report a vulnerability** on GitHub. We add the extension to
+Write to contact@longtakeplayer.com, or use **Report a vulnerability** on GitHub. We add the extension to
 `withdrawn.json`. After that nobody can install it, and Longtake turns it off on PCs that have it the
 next time it loads the list.

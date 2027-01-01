@@ -1,7 +1,7 @@
 # Longtake extensions
 
 The extensions that Longtake shows under **Extensions, Browse** and on
-[longtake.phu-space.com/extensions](https://longtake.phu-space.com/extensions/). Anybody can hand one
+[longtakeplayer.com/extensions](https://longtakeplayer.com/extensions/). Anybody can hand one
 in.
 
 ## Hand one in
@@ -15,8 +15,8 @@ in.
    The kinds are `panel` (a page beside the film), `effect` (a shader) and `script` (Lua or
    JavaScript for mpv).
 
-2. Write it. [How extensions work](https://longtake.phu-space.com/documentation/extensions/) and
-   [everything a panel can call](https://longtake.phu-space.com/documentation/interface/).
+2. Write it. [How extensions work](https://longtakeplayer.com/documentation/extensions/) and
+   [everything a panel can call](https://longtakeplayer.com/documentation/interface/).
 3. Try it: in Longtake, **Extensions, Add extension, From folder**, and choose the `files` folder.
 4. Check it and open a pull request:
 
